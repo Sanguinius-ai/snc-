@@ -1,0 +1,284 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>社团报名表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffeb3b 0%, #ffc107 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 200px;
+            background-color: #fff9c4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-placeholder {
+            color: #ff9800;
+            font-size: 18px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .image-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .form-content {
+            padding: 30px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1 1 calc(50% - 20px);
+            min-width: 250px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #5d4037;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ffe082;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #fffde7;
+        }
+        
+        input:focus, select:focus {
+            border-color: #ffb300;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 179, 0, 0.4);
+            background-color: white;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .optional {
+            color: #8d6e63;
+            font-size: 14px;
+            font-weight: normal;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(255, 143, 0, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #ff8f00 0%, #f57c00 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 143, 0, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .form-group {
+                flex: 1 1 100%;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+            
+            .image-container {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body topmargin="0">
+    <div class="container">
+        <div class="header">
+            <h1>社团招新报名表</h1>
+            <p>芝士SNC</p>
+        </div>
+        
+        <div class="form-content">
+            <form id="signupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentId">学号</label>
+                        <input type="text" id="studentId" name="studentId" placeholder="请输入您的学号" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="class">班级</label>
+                        <input type="text" id="class" name="class" placeholder="请输入您的班级" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>性别</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="male" name="gender" value="male" required>
+                                <label for="male">男</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female">女</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">电话号</label>
+                        <input type="tel" id="phone" name="phone" placeholder="请输入您的手机号码" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">邮箱 <span class="optional">(可选)</span></label>
+                        <input type="email" id="email" name="email" placeholder="请输入您的电子邮箱">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="department">意向部门</label>
+                    <select id="department" name="department" required>
+                        <option value="">请选择意向部门</option>
+                        <option value="development">开发部门</option>
+                        <option value="maintenance">系统维护部门</option>
+                        <option value="publicity">宣传部门</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">确认提交</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
